@@ -4,12 +4,20 @@ import React from 'react';
 import { MODES } from '../ui-shared';
 import type { ToolState } from '../types';
 
+function useMacKey(): string {
+  const [isMac, setIsMac] = React.useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- mounting guard to avoid hydration mismatch
+  React.useEffect(() => setIsMac(/Mac|iPod|iPhone|iPad/.test(navigator.platform)), []);
+  return isMac ? '⌘' : 'Ctrl';
+}
+
 interface SidebarProps {
   state: ToolState;
   onChange: (next: ToolState) => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ state }) => {
+  const modKey = useMacKey();
   return (
     <div
       className="p-4 space-y-6 text-sm overflow-y-auto h-full"
@@ -17,7 +25,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ state }) => {
     >
       <div>
         <h3 className="mb-2 font-medium text-gray-900 dark:text-gray-100">Modes</h3>
-        <ul className="space-y-1 text-xs text-gray-600 dark:text-gray-300">
+        <ul className="space-y-1 text-xs text-gray-700 dark:text-gray-300">
           {MODES.map((mode) => (
             <li key={mode.value} className="flex justify-between gap-2">
               <span>{mode.label}</span>
@@ -36,7 +44,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ state }) => {
 
       <div>
         <h3 className="mb-2 font-medium text-gray-900 dark:text-gray-100">Business day rules</h3>
-        <ul className="space-y-1 text-xs text-gray-600 dark:text-gray-300">
+        <ul className="space-y-1 text-xs text-gray-700 dark:text-gray-300">
           <li>Count mode includes both end dates unless you uncheck the end-date option.</li>
           <li>Add / subtract always lands on a business day in the movement direction.</li>
           <li>
@@ -47,23 +55,26 @@ export const Sidebar: React.FC<SidebarProps> = ({ state }) => {
       </div>
 
       <div>
-        <h3 className="mb-2 font-medium text-gray-900 dark:text-gray-100">Keyboard shortcuts</h3>
-        <ul className="space-y-1 text-xs text-gray-600 dark:text-gray-300">
+        <h3 className="mb-2 font-medium text-gray-900 dark:text-gray-100">Shortcuts</h3>
+        <ul className="space-y-1 text-xs text-gray-700 dark:text-gray-300">
           <li>
-            <kbd>T</kbd> — Count mode
+            <kbd>{modKey}</kbd>
+            <span className="mx-1">+</span>
+            <kbd>B</kbd> — Toggle sidebar
           </li>
           <li>
-            <kbd>A</kbd> — Add / subtract mode
-          </li>
-          <li>
-            <kbd>Y</kbd> — Copy result
+            <kbd>{modKey}</kbd>
+            <span className="mx-1">+</span>
+            <kbd>Shift</kbd>
+            <span className="mx-1">+</span>
+            <kbd>?</kbd> — Show all shortcuts
           </li>
         </ul>
       </div>
 
       <div>
         <h3 className="mb-2 font-medium text-gray-900 dark:text-gray-100">Share</h3>
-        <p className="text-xs text-gray-600 dark:text-gray-300">
+        <p className="text-xs text-gray-700 dark:text-gray-300">
           Use the toolbar share button to create a URL containing the current inputs; open it to
           restore this calculation.
         </p>

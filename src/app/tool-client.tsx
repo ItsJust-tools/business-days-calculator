@@ -125,7 +125,7 @@ export default function ToolClient() {
   const sidebarContent = <Sidebar state={state} onChange={(next) => setToolData(() => next)} />;
 
   const canvasContent = (
-    <div ref={canvasRef}>
+    <div ref={canvasRef} className="h-full w-full">
       <Canvas
         state={state}
         onChange={(next) => setToolData(() => next)}
@@ -142,7 +142,7 @@ export default function ToolClient() {
   const statusBarContent = (
     <>
       <span
-        className={`status-slot status-slot-state ${tool.state.isDirty ? 'status-unsaved' : 'status-saved'}`}
+        className={`status-slot status-slot-state ${tool.state.isDirty ? 'status-unsaved' : tool.state.lastSaved ? 'status-saved' : 'status-idle'}`}
       >
         {tool.state.isDirty ? (
           <>
