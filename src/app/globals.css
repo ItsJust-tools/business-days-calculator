@@ -392,6 +392,47 @@ body {
   padding: 0;
 }
 
+/* Idle (never saved) status text: readable neutral tone instead of --success */
+.status-idle {
+  color: var(--muted);
+}
+
+/* Saved/Unsaved status text: AA-contrast overrides per theme */
+.status-saved {
+  color: #047857;
+}
+
+[data-theme='dark'] .status-saved {
+  color: #34d399;
+}
+
+.status-unsaved {
+  color: #b45309;
+}
+
+[data-theme='dark'] .status-unsaved {
+  color: #f59e0b;
+}
+
+/* Custom checkbox (appearance removed via .check-box): draw the check mark */
+.check-box {
+  appearance: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 70% 70%;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+.check-box:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5 6.5 12 13 4'/%3E%3C/svg%3E");
+}
+
 /* --- Sidebar header --- */
 
 .sidebar-header {
